@@ -1,0 +1,226 @@
+{% extends "admin/base.html" %}
+
+{% block extrastyle %}
+{{ block.super }}
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+    /* Mengatasi warna latar belakang body bawaan Django login */
+    body.login {
+        background-color: #eef2f7 !important;
+    }
+
+    /* Menempatkan kontainer form tepat di tengah-tengah layar secara vertikal & horizontal */
+    .login #container {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 400px !important;
+        padding: 0 16px !important;
+        
+        position: fixed !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        margin: 0 !important;
+    }
+
+    .login #header, .login .breadcrumbs { display: none !important; }
+
+    /* Desain Kotak Utama Putih Bersih */
+    .login #content-main {
+        background: #ffffff !important;
+        border: 2.5px solid #000000 !important;
+        box-shadow: 4px 4px 0px 0px #000000 !important;
+        padding: 2.5rem 2rem !important;
+        margin: 0 !important;
+        float: none !important;
+    }
+
+    /* Pengaturan Label Form Teks */
+    .login .form-row label {
+        color: #000000 !important;
+        font-family: 'Outfit', sans-serif !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+        font-size: 11px !important;
+        letter-spacing: 0.5px !important;
+        margin-bottom: 6px !important;
+        display: block !important;
+        float: none !important;
+        width: 100% !important;
+    }
+
+    /* Kolom Input Kontras Tinggi: Background Putih, Teks Hitam Jelas */
+    .login .form-row input[type="text"], .login .form-row input[type="password"] {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        border: 2px solid #000000 !important;
+        border-radius: 0px !important;
+        padding: 10px 12px !important;
+        font-weight: 500 !important;
+        font-size: 14px !important;
+        box-shadow: 2px 2px 0px 0px #000000 !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .login .form-row input:focus {
+        outline: none !important;
+        background-color: #f4f7fc !important;
+        border-color: #4a90e2 !important;
+    }
+
+    /* Tombol Log In Lebar Penuh */
+    .login .submit-row {
+        background: transparent !important;
+        border: none !important;
+        padding: 12px 0 0 0 !important;
+        margin: 0 !important;
+    }
+    .login .submit-row input[type="submit"] {
+        background: #4a90e2 !important;
+        color: #ffffff !important;
+        font-family: 'Outfit', sans-serif !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+        width: 100% !important;
+        padding: 10px !important;
+        border: 2px solid #000000 !important;
+        box-shadow: 3px 3px 0px 0px #000000 !important;
+        cursor: pointer !important;
+        float: none !important;
+        transition: all 0.1s ease !important;
+    }
+    .login .submit-row input[type="submit"]:hover {
+        background: #000000 !important;
+        color: #a0c4ff !important;
+        transform: translate(1px, 1px) !important;
+        box-shadow: 2px 2px 0px 0px #000000 !important;
+    }
+    
+    .login .errornote {
+        border: 2px solid #000000 !important;
+        background: #ffadad !important;
+        color: #000000 !important;
+        font-weight: 700 !important;
+    }
+
+
+    /* Aturan ini hanya berjalan di dashboard internal (saat tidak ada class .login) */
+
+    body:not(.login), html:not(.login), body:not(.login) #container {
+        font-family: 'Space Grotesk', sans-serif !important;
+        background-color: #eef2f7 !important;
+        color: #000000 !important;
+    }
+
+    /* Navbar Utama Atas Dashboard Internal */
+    body:not(.login) #header {
+        background: #0b4569 !important; /* Soft Blue Match Beranda */
+        border-bottom: 3.5px solid #000000 !important;
+        color: #000000 !important;
+        padding: 14px 24px !important;
+    }
+    
+    body:not(.login) #branding h1 {
+        font-family: 'Outfit', sans-serif !important;
+        font-weight: 900 !important;
+        text-transform: uppercase !important;
+        font-size: 20px !important;
+        margin: 0 !important;
+    }
+    body:not(.login) #branding h1 a { color: #000000 !important; text-decoration: none !important; }
+    body:not(.login) #user-tools { color: #000000 !important; font-weight: 700 !important; }
+    body:not(.login) #user-tools a { color: #4a90e2 !important; text-decoration: underline !important; }
+
+    /* Breadcrumbs Bar Dashboard */
+    body:not(.login) .breadcrumbs {
+        background: #ffffff !important;
+        border-bottom: 2.5px solid #000000 !important;
+        color: #000000 !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+        padding: 10px 24px !important;
+        font-size: 11px !important;
+    }
+    body:not(.login) .breadcrumbs a { color: #4a90e2 !important; }
+
+    /* Konten Utama Dashboard Internal */
+    body:not(.login) #content { padding: 30px 24px !important; }
+    body:not(.login) #content h1 {
+        font-family: 'Outfit', sans-serif !important;
+        font-weight: 900 !important;
+        text-transform: uppercase !important;
+        font-size: 24px !important;
+        margin-bottom: 24px !important;
+    }
+
+    /* Kotak Modul Tabel Aplikasi (Authentication & Blog) */
+    body:not(.login) .module {
+        background: #ffffff !important;
+        border: 2.5px solid #000000 !important;
+        box-shadow: 4px 4px 0px 0px #000000 !important;
+        margin-bottom: 24px !important;
+        border-radius: 0px !important;
+        overflow: hidden !important;
+    }
+    body:not(.login) .module h2, body:not(.login) .module caption {
+        background: #4a90e2 !important;
+        color: #121111 !important;
+        font-family: 'Outfit', sans-serif !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+        padding: 10px 16px !important;
+        border-bottom: 2.5px solid #000000 !important;
+    }
+    body:not(.login) .app-blog .module h2 {
+        background: #a0c4ff !important;
+        color: #000000 !important;
+    }
+
+    /* Baris Tabel Data */
+    body:not(.login) .module table tr { background: #ffffff !important; border-bottom: 1px solid #000000 !important; }
+    body:not(.login) .module table th, body:not(.login) .module table td { padding: 12px 16px !important; color: #000000 !important; }
+    body:not(.login) .module table tr:hover { background: #f4f7fc !important; }
+    body:not(.login) .module table a { color: #090909 !important; font-weight: 700 !important; }
+    body:not(.login) .module table a.addlink {
+        background: #9af363 !important;
+        color: #000000 !important;
+        border: 1.5px solid #000000 !important;
+        padding: 2px 8px !important;
+        font-size: 11px !important;
+        text-transform: uppercase !important;
+    }
+
+    /* Sidebar Kanan (Recent Actions) */
+    body:not(.login) #content-related {
+        background: #ffffff !important;
+        border: 2.5px solid #000000 !important;
+        box-shadow: 4px 4px 0px 0px #000000 !important;
+        padding: 20px !important;
+    }
+    body:not(.login) #content-related h2 {
+        font-family: 'Outfit', sans-serif !important;
+        font-weight: 900 !important;
+        text-transform: uppercase !important;
+        font-size: 16px !important;
+        border-bottom: 2px dashed #000000 !important;
+        padding-bottom: 8px !important;
+        margin-bottom: 14px !important;
+    }
+</style>
+
+<div class="uppercase tracking-widest mt-0.5 mb-4 text-center breadcrumbs" style="font-family: 'Outfit', sans-serif; display: block !important; text-transform: uppercase !important; letter-spacing: 1px !important; font-weight: 700 !important; font-size: 12px !important; color: #000000 !important; text-shadow: 1px 1px 0px #ffffff !important; text-align: center !important; margin-top: 0.25rem !important; margin-bottom: 1rem !important; display: block !important; width: 100% !important; text-decoration: none !important; list-style: none !important; padding: 0 !important; box-sizing: border-box !important; margin: 0 !important; position: relative !important; z-index: 1 !important;">
+    <p class="font-black text-3xl uppercase tracking-tight text-black" style="font-family: 'Outfit', sans-serif; display: block !important;">
+        ⚡ COMET<span class="text-[#4a90e2]">BLOG</span>
+    </p>
+</div>
+{% endblock %}
+
+{% block branding %}
+<h1 id="site-name">
+    <a href="{% url 'admin:index' %}">⚡ COMET<span class="text-[#4a90e2]">BLOG</span> <span class="text-xs font-bold text-gray-400 font-sans tracking-widest ml-1">// CORE_V6</span></a>
+</h1>
+{% endblock %}

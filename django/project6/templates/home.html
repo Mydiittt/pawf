@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}CometBlog{% endblock %}
+
+{% block content %}
+<div class="bg-[#dbedf8] border-2 md:border-3 border-black p-6 md:p-8 brutal-shadow mb-8 relative overflow-hidden">
+    <div class="absolute -right-6 -bottom-6 text-7xl text-[#bfe3f9] font-black opacity-30 select-none heading-font hidden lg:block">
+        CORE_V6
+    </div>
+    <div class="max-w-2xl relative z-10">
+        <span class="bg-black text-[#a0c4ff] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest brutal-shadow mb-3 inline-block">
+            🚀 Welcome to the future
+        </span>
+        <h1 class="heading-font text-3xl md:text-4xl font-black text-black leading-tight mb-2 uppercase">
+            Eksplorasi Kode Tanpa <span class="text-[#4a90e2] underline decoration-wavy">Batas!</span>
+        </h1>
+        <p class="text-sm md:text-base font-medium text-gray-800">
+            Tempat kumpulnya anak IT nyari tutorial web dev, insight framework Django , dan dokumentasi proyek paling estetik.
+        </p>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+    {% for post in posts %}
+    <div class="bg-white border-2 md:border-3 border-black p-5 flex flex-col justify-between brutal-shadow brutal-shadow-hover transition-all min-h-[280px]">
+        <div>
+            <div class="flex items-center justify-between mb-3">
+                <span class="bg-[#eef2f7] text-black border border-black px-2 py-0.5 text-[11px] font-bold uppercase tracking-tight">
+                    ✍️ {{ post.author.username }}
+                </span>
+                <span class="text-[11px] font-bold text-gray-400">#COMET</span>
+            </div>
+            
+            <h3 class="heading-font text-lg md:text-xl font-black text-black mb-2 line-clamp-2 uppercase tracking-tight hover:text-[#4a90e2] transition-colors">
+                {{ post.title }}
+            </h3>
+            
+            <p class="text-gray-600 font-medium mb-4 line-clamp-3 text-xs md:text-sm leading-relaxed">
+                {{ post.body|truncatewords:15 }}
+            </p>
+        </div>
+        
+        <a href="{{ post.get_absolute_url }}" class="block text-center w-full bg-[#4a90e2] text-white py-2 font-bold border-2 border-black brutal-btn-shadow hover:bg-black hover:text-[#a0c4ff] transition-all text-xs uppercase tracking-wider">
+            Baca Selengkapnya <i class="fa-solid fa-arrow-right-long ml-1"></i>
+        </a>
+    </div>
+    {% empty %}
+    <div class="col-span-full text-center py-12 bg-white border-2 md:border-3 border-black brutal-shadow">
+        <div class="max-w-xs mx-auto px-4">
+            <div class="w-14 h-14 bg-[#ffadad] border-2 border-black rounded-full flex items-center justify-center mx-auto mb-3 brutal-shadow">
+                <i class="fa-solid fa-folder-open text-lg text-black"></i>
+            </div>
+            <h3 class="heading-font text-lg font-black text-black mb-1 uppercase">Datanya Kosong!</h3>
+            <p class="text-gray-600 font-medium mb-4 text-xs">
+                Yuk masuk ke Django Admin dulu buat ngisi artikel perdana kamu.
+            </p>
+            <a href="/admin/" target="_blank" class="inline-block bg-black text-white px-4 py-1.5 border-2 border-black font-bold brutal-btn-shadow hover:bg-[#4a90e2] hover:text-white transition-all text-xs">
+                BUKA DJANGO ADMIN
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
